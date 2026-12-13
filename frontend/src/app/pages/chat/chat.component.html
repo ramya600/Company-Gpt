@@ -1,0 +1,268 @@
+<div class="page">
+
+  <header class="topbar">
+
+    <div class="logo-section">
+
+      <div class="logo-icon">
+        🤖
+      </div>
+
+      <div>
+        <h2>CompanyGPT</h2>
+        <span>AI Business Operations Assistant</span>
+      </div>
+
+    </div>
+
+    <button
+      class="sop-btn"
+      (click)="openSopModal()"
+    >
+      📄 Add SOP
+    </button>
+
+  </header>
+
+  <div class="sop-library">
+
+  <div
+    class="library-header"
+    (click)="toggleSopLibrary()"
+  >
+
+    <div class="library-title">
+
+      <span class="dropdown-icon">
+
+        {{ showSopLibrary ? '▼' : '▶' }}
+
+      </span>
+
+      <h3>
+        📚 SOP Library
+      </h3>
+
+    </div>
+
+    <span>
+      {{ sops.length }} SOP(s)
+    </span>
+
+  </div>
+
+  @if(showSopLibrary){
+
+    @if(sops.length === 0){
+
+      <div class="empty-sops">
+
+        No SOPs Uploaded Yet
+
+      </div>
+
+    }
+
+    @for(sop of sops; track sop._id){
+
+      <div class="sop-card">
+
+        <div class="sop-info">
+
+          <h4>
+            {{ sop.title }}
+          </h4>
+
+          <p>
+            {{ sop.category }}
+          </p>
+
+        </div>
+
+        <button
+          class="delete-btn"
+          (click)="deleteSop(sop._id)"
+        >
+          🗑
+        </button>
+
+      </div>
+
+    }
+
+  }
+
+</div>
+    <div class="dashboard">
+
+  <div class="stat-card">
+
+    <h4>
+      Total Leads
+    </h4>
+
+    <h2>
+      {{ totalLeads }}
+    </h2>
+
+  </div>
+
+  <div class="stat-card">
+
+    <h4>
+      High Priority Leads
+    </h4>
+
+    <h2>
+      {{ highPriorityLeads }}
+    </h2>
+
+  </div>
+
+</div>
+  <div class="chat-area">
+
+    @for(message of messages; track $index){
+
+      <div
+        class="message"
+        [class.user]="message.sender === 'user'"
+      >
+
+        <pre>{{ message.text }}</pre>
+
+      </div>
+
+    }
+
+    @if(loading){
+
+      <div class="message">
+
+        <pre>🤖 Thinking...</pre>
+
+      </div>
+
+    }
+
+  </div>
+
+  <div class="action-panel">
+
+    <button
+      [disabled]="!leadReady"
+      (click)="createHubspotLead()"
+    >
+      🚀 Create HubSpot Contact
+    </button>
+
+    
+    <button
+      [disabled]="!leadReady"
+      (click)="generateChecklist()"
+    >
+      📑 Generate Checklist
+    </button>
+
+    <button
+      [disabled]="!leadReady"
+      (click)="generateEmail()"
+    >
+      ✉️ Generate Email
+    </button>
+
+    @if(showEmailButton){
+
+  <button
+    (click)="openEmailDraft()"
+  >
+    📨 Open Email Draft
+  </button>
+
+}
+  
+
+  <div class="input-area">
+
+    <input
+      [(ngModel)]="userInput"
+      (keyup.enter)="sendMessage()"
+      placeholder="Ask about SOPs, CRM leads, onboarding, offboarding..."
+    >
+
+    <button
+      (click)="sendMessage()"
+    >
+      Send
+    </button>
+
+  </div>
+
+  
+
+  @if(showSopModal){
+
+    <div class="modal-backdrop">
+
+      <div class="sop-modal">
+
+        <div class="modal-header">
+
+          <h3>
+            📄 Upload SOP
+          </h3>
+
+          <button
+            class="close-btn"
+            (click)="closeSopModal()"
+          >
+            ✖
+          </button>
+
+        </div>
+
+        <div class="modal-body">
+
+          <input
+            type="text"
+            class="form-control mb-3"
+            placeholder="SOP Title"
+            [(ngModel)]="sopTitle"
+          >
+
+          <input
+            type="text"
+            class="form-control mb-3"
+            placeholder="Category"
+            [(ngModel)]="sopCategory"
+          >
+
+          <input
+            type="date"
+            class="form-control mb-3"
+            [(ngModel)]="reviewDate"
+          >
+
+          <input
+            type="file"
+            accept=".pdf,.txt"
+            class="form-control mb-3"
+            (change)="onFileSelected($event)"
+          >
+
+          <button
+            class="btn btn-primary w-100"
+            (click)="uploadSop()"
+          >
+            Upload SOP
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
